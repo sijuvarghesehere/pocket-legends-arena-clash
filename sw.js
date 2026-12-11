@@ -1,8 +1,8 @@
-const CACHE = 'pocket-legends-arena-clash-v05';
+const CACHE = 'pocket-legends-arena-clash-v06';
 const FILES = [
  './','./index.html','./manifest.json','./icon.svg',
  './assets/blaze.svg','./assets/bones.svg','./assets/grim.svg','./assets/crow.svg',
- './assets/imp.svg','./assets/arena-greenfield.svg'
+ './assets/imp.svg','./assets/fly-imp.svg','./assets/arena-greenfield.svg'
 ];
 self.addEventListener('install', event => event.waitUntil(
  caches.open(CACHE).then(cache => cache.addAll(FILES)).then(() => self.skipWaiting())
