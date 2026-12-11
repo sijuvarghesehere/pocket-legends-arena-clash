@@ -38,6 +38,16 @@ If you choose a different repository name, replace `pocket-legends-arena-clash` 
 - `README.md` — these instructions
 - `.nojekyll` — tells GitHub Pages not to run Jekyll processing
 
+## Version 0.10 combat overhaul
+
+- Replaced the older flying-enemy SVG with a matching transparent WebP sprite.
+- Flying imps now hover at a clear height, orbit with independent phase offsets, and dive at the hero before recovering. They no longer hover directly over the player or use the same ground-chase behavior.
+- Enemy waves spawn from alternating sides with staggered lanes and entry delays to reduce sprite stacking.
+- Attacks now have wind-up, active, and recovery phases. Melee heroes perform a short forward lunge before impact.
+- Bones, Blaze and Grim use distinct slash, fire-burst and claw-strike effects. Crow launches a visible tracking arcane projectile.
+- Hits now trigger knockback, enemy hit reactions, impact particles and floating damage numbers.
+- Offline cache version 15 precaches the redesigned flying enemy art.
+
 ## Version 0.9 battlefield polish
 
 - Replaced the old ground-imp SVG with a detailed transparent WebP enemy sprite that matches the playable heroes' illustration finish.
