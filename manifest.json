@@ -1,0 +1,12 @@
+{
+  "name": "Pocket Legends: Arena Clash",
+  "short_name": "Arena Clash",
+  "description": "A casual fantasy arena game.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#11152e",
+  "theme_color": "#11152e",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}

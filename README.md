@@ -1,0 +1,39 @@
+# Pocket Legends: Arena Clash
+
+A lightweight, single-player 2D fantasy arena game prototype for mobile browsers. Built with HTML, CSS and JavaScript; no build step or paid game engine is required.
+
+## Play locally
+
+Open `index.html` in a modern browser. For the best experience, use landscape orientation. On desktop, use the on-screen controls or WASD/arrow keys and Space to attack.
+
+## Publish with GitHub Pages
+
+1. Sign in to GitHub and create a **new public repository** named `pocket-legends-arena-clash` (or another name you prefer).
+2. Keep the repository empty when creating it (do not add a README, license or `.gitignore` because this package already contains a README).
+3. On the new repository page, choose **Add file → Upload files**.
+4. Extract this ZIP on your computer, open the `pocket-legends-github` folder, and upload the **contents** of that folder. Make sure `index.html` is at the repository's top level, not inside another folder.
+5. Commit the uploaded files to the `main` branch.
+6. Open **Settings → Pages**.
+7. Under **Build and deployment**, choose **Deploy from a branch**.
+8. Select branch **main**, folder **/(root)**, then click **Save**.
+9. Wait for the Pages deployment to finish. Your game URL will normally be:
+   `https://YOUR-GITHUB-USERNAME.github.io/pocket-legends-arena-clash/`
+10. Open that HTTPS URL in Chrome on Android. Use Chrome's menu → **Install app** or **Add to Home screen** if offered.
+
+If you choose a different repository name, replace `pocket-legends-arena-clash` in the URL with that repository name.
+
+## Included files
+
+- `index.html` — game and interface
+- `manifest.json` — installable web app metadata
+- `sw.js` — offline cache service worker
+- `icon.svg` — app icon
+- `README.md` — these instructions
+- `.nojekyll` — tells GitHub Pages not to run Jekyll processing
+
+## Notes
+
+- GitHub Pages serves the game over HTTPS, which is required for service workers and PWA installation.
+- The game stores progress in the browser's local storage on that device/browser. Clearing site data can erase progress.
+- This is a web/PWA prototype, not a signed Android APK.
+- The current prototype has one playable arena with three enemy waves. Other arena progression is not fully implemented yet.
