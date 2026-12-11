@@ -152,8 +152,21 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 </main></div>
 <script>
 const heroes=[{id:'blaze',name:'Blaze',emoji:'👹',rarity:'COMMON',role:'Fire Brawler',desc:'A fierce frontline fighter powered by volcanic fire.',ability:'Fire Burst',abilityDesc:'Short-range flame explosion',hp:100,damage:15,speed:1,unlocked:true},{id:'bones',name:'Bones',emoji:'💀',rarity:'COMMON',role:'Undying Knight',desc:'A heavily armoured defender who protects the frontline.',ability:'Shield Bash',abilityDesc:'Stuns nearby enemies',hp:130,damage:12,speed:.85,unlocked:true},{id:'grim',name:'Grim',emoji:'👺',rarity:'RARE',role:'Rogue Blade',desc:'A fast goblin assassin built for quick multi-hit attacks.',ability:'Shadow Slash',abilityDesc:'Rapid twin-blade strikes',hp:85,damage:18,speed:1.25,unlocked:true},{id:'crow',name:'Crow',emoji:'🧙',rarity:'EPIC',role:'Arcane Caster',desc:'A mysterious bird-mage who commands unstable dark energy.',ability:'Arcane Pulse',abilityDesc:'Magic blast that damages multiple enemies',hp:90,damage:20,speed:1.1,unlocked:true}];
-const spriteImages={};['blaze','bones','grim','crow','imp','fly-imp'].forEach(id=>{const img=new Image();img.src='./assets/'+id+'.svg';spriteImages[id]=img;});
-function spriteHTML(id,extraClass=''){return '<img class="character-art '+extraClass+'" src="./assets/'+id+'.svg" alt="" draggable="false">'}
+const spriteImages={};
+const heroArtIds=['blaze','bones','grim','crow'];
+['blaze','bones','grim','crow','imp','fly-imp'].forEach(id=>{
+ const img=new Image();
+ const isHero=heroArtIds.includes(id);
+ img.src=isHero?'./assets/'+id+'-art.webp':'./assets/'+id+'.svg';
+ if(isHero)img.onerror=()=>{img.onerror=null;img.src='./assets/'+id+'.svg'};
+ spriteImages[id]=img;
+});
+function spriteHTML(id,extraClass=''){
+ const isHero=heroArtIds.includes(id);
+ const path=isHero?id+'-art.webp':id+'.svg';
+ const fallback=isHero?' onerror="this.onerror=null;this.src=\'./assets/'+id+'.svg\'"':'';
+ return '<img class="character-art '+extraClass+'" src="./assets/'+path+'"'+fallback+' alt="" draggable="false">';
+}
 let save=JSON.parse(localStorage.getItem('pl_save')||'null')||{gold:100,wins:0,selected:'blaze',levels:{blaze:1,bones:1,grim:1,crow:1}};let chosen='blaze',game=null,raf=0,last=0,joy={x:0,y:0,active:false};
 function persist(){localStorage.setItem('pl_save',JSON.stringify(save));document.getElementById('goldTop').textContent=save.gold}
 function hero(){return heroes.find(h=>h.id===save.selected)||heroes[0]}
