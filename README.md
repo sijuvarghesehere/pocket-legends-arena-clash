@@ -38,6 +38,13 @@ If you choose a different repository name, replace `pocket-legends-arena-clash` 
 - `README.md` — these instructions
 - `.nojekyll` — tells GitHub Pages not to run Jekyll processing
 
+## Version 0.7 high-detail hero artwork
+
+- Four 192 × 192 transparent WebP hero illustrations are now used in the live game: Blaze, Bones, Grim and Crow.
+- Hero images are loaded by the menu, collection cards, selected-hero showcase and Canvas battle renderer.
+- SVG fallbacks remain available for browsers that cannot load the WebP files.
+- Offline cache version 11 includes all four artwork files.
+
 ## Advanced hero artwork — high-detail assets
 
 - Four transparent WebP illustrations are used for hero cards, the selected-hero portrait, home showcase and Canvas battle rendering: `blaze-art.webp`, `bones-art.webp`, `grim-art.webp`, and `crow-art.webp`.
