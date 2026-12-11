@@ -32,9 +32,20 @@ If you choose a different repository name, replace `pocket-legends-arena-clash` 
 - `assets/bones.svg` — Bones, blue-armored skeleton swordsman
 - `assets/grim.svg` — Grim, green goblin rogue
 - `assets/crow.svg` — Crow, purple hooded bird-mage
-- `assets/imp.svg` — red imp enemy
+- `assets/imp.svg` — red imp melee enemy
+- `assets/fly-imp.svg` — winged flying imp for later waves
+- `assets/arena-greenfield.svg` — layered Greenfield fantasy arena background
 - `README.md` — these instructions
 - `.nojekyll` — tells GitHub Pages not to run Jekyll processing
+
+## Version 0.4 animation update
+
+- Heroes and enemies use Canvas-driven idle, run, attack, hit and defeat motion states.
+- Each hero has a distinct attack effect: Blaze fire burst, Bones sword arc, Grim claw slashes, and Crow magic pulse.
+- Defeated enemies briefly play a knockout pose before removal.
+- Later waves introduce faster flying imps.
+- The Greenfield arena uses a detailed SVG landscape background.
+- The service worker precaches the new art and background for offline play.
 
 ## Notes
 
