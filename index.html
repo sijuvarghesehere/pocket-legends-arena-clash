@@ -340,7 +340,7 @@ function update(dt){
     e.x+=dx/d*flightSpeed*dt;e.y+=dy/d*flightSpeed*dt;
     e.facing=(p.x>=e.x)?1:-1;
     e.state=e.hitTimer>0?'hit':'fly';
-    if(e.diveCooldown<=0&&e.recoverTimer<=0){e.diveTimer=.43;e.diveHit=false;}
+    if(e.diveCooldown<=0&&e.recoverTimer<=0){e.diveTimer=.43;e.diveHit=false;e.diveCooldown=2.2+Math.random()*.8;}
    }
    continue;
   }
