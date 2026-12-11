@@ -24,10 +24,15 @@ If you choose a different repository name, replace `pocket-legends-arena-clash` 
 
 ## Included files
 
-- `index.html` — game and interface
-- `manifest.json` — installable web app metadata
-- `sw.js` — offline cache service worker
+- `index.html` — game, character cards, and Canvas battle rendering
+- `manifest.json` — installable web app metadata (landscape orientation)
+- `sw.js` — versioned offline cache, including character artwork
 - `icon.svg` — app icon
+- `assets/blaze.svg` — Blaze, red fire imp brawler
+- `assets/bones.svg` — Bones, blue-armored skeleton swordsman
+- `assets/grim.svg` — Grim, green goblin rogue
+- `assets/crow.svg` — Crow, purple hooded bird-mage
+- `assets/imp.svg` — red imp enemy
 - `README.md` — these instructions
 - `.nojekyll` — tells GitHub Pages not to run Jekyll processing
 
