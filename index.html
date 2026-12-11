@@ -148,7 +148,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 <section id="heroes" class="screen"><div class="topbar"><h1 class="screen-title">🃏 Hero Collection</h1><button class="btn secondary" onclick="show('home')">← BACK</button></div><div class="grid4" id="heroCards"></div><div class="collection-detail"><div class="collection-art" id="collectionPortrait"><img src="./assets/blaze.webp" alt="Blaze"></div><div class="collection-info"><div class="collection-info-top"><h2 id="heroSelectedName">Blaze</h2><span class="collection-role" id="heroSelectedRole">Fire Brawler</span></div><div class="collection-description" id="heroSelectedDesc">A fierce frontline fighter.</div><div class="collection-stats"><span class="collection-stat" id="heroSelectedHP">♥ 100 HP</span><span class="collection-stat" id="heroSelectedDamage">⚔ 15 ATK</span><span class="collection-stat" id="heroSelectedSpeed">➤ 1.0 SPD</span><span class="collection-stat" id="heroSelectedLevel">LVL 1</span></div><div class="collection-ability"><div class="ability-copy"><strong id="heroSelectedAbility">Fire Burst</strong><span id="heroSelectedAbilityDesc"> · Short-range flame attack</span></div><button class="btn green" onclick="equipSelected()">EQUIP HERO</button></div></div></div></section>
 <section id="upgrade" class="screen"><div class="topbar"><h1 class="screen-title">⬆ Hero Upgrade</h1><button class="btn secondary" onclick="show('home')">← BACK</button></div><div class="panel detail"><div><div class="detail-avatar" id="upgradeAvatar"><img src="./assets/blaze.webp" alt="Blaze"></div><h2 id="upgradeName">Blaze</h2><div class="rarity">COMMON HERO</div></div><div><div class="stat"><div class="stat-label"><span>LEVEL</span><b id="levelText">1 / 10</b></div><div class="bar"><i id="levelBar" style="width:10%"></i></div></div><div class="stat"><div class="stat-label"><span>HEALTH</span><b id="healthText">100</b></div></div><div class="stat"><div class="stat-label"><span>ATTACK DAMAGE</span><b id="damageText">15</b></div></div><p class="small">Upgrade your equipped hero to improve battle performance.</p><button class="btn green" id="upgradeButton" onclick="upgradeHero()">UPGRADE · 🪙 50</button></div></div><div class="small" style="margin-top:14px">Upgrade costs increase with each level. Progress is saved on this device.</div></section>
 <section id="arenas" class="screen"><div class="topbar"><h1 class="screen-title">🏟 Arena Map</h1><button class="btn secondary" onclick="show('home')">← BACK</button></div><div class="arena-list"><div class="arena-card"><div class="emoji">🌿</div><b>Greenfield</b><p class="small">Arena 1 · Unlocked</p><button class="btn" onclick="startBattle()">PLAY</button></div><div class="arena-card locked"><div class="emoji">🌲</div><b>Dark Hollow</b><p class="small">Arena 2 · Locked</p><small>Win 3 battles</small></div><div class="arena-card locked"><div class="emoji">🌋</div><b>Magma Fortress</b><p class="small">Arena 3 · Locked</p><small>Win 6 battles</small></div></div></section>
-<section id="battle" class="screen battle-screen"><div class="arena"><img class="arena-bg" src="./assets/arena-greenfield.svg" alt="" draggable="false"><canvas id="gameCanvas"></canvas></div><div class="battle-head"><div class="hudbox">WAVE <b id="waveText">1</b> · <span id="enemyCount">0</span> ENEMIES</div><div class="hudbox">🪙 <span id="battleGold">0</span></div><button class="hudbox" onclick="pauseGame()">Ⅱ</button></div><div class="battle-controls"><div class="joy" id="joy"><div class="knob" id="knob"></div></div><button class="attack" id="attackBtn" aria-label="Attack">⚔</button></div><div class="battle-bottom"><div class="health-wrap"><div class="health-fill" id="healthFill"></div></div><b id="hpText">100/100</b></div><div class="overlay" id="pauseOverlay"><div class="panel modal"><h2>PAUSED</h2><p>Take a breather, warrior.</p><button class="btn green" onclick="resumeGame()">RESUME</button> <button class="btn secondary" onclick="quitBattle()">QUIT</button></div></div><div class="overlay" id="resultOverlay"><div class="panel modal"><h2 id="resultTitle">VICTORY!</h2><div class="reward">🏆 🪙</div><p id="resultText">You earned 50 gold.</p><button class="btn" onclick="claimReward()">CLAIM REWARD</button></div></div><div class="toast" id="toast"></div></section>
+<section id="battle" class="screen battle-screen"><div class="arena"><img class="arena-bg" src="./assets/arena-greenfield.svg" alt="" draggable="false"><canvas id="gameCanvas"></canvas></div><div class="battle-head"><div class="hudbox">WAVE <b id="waveText">1</b> · <span id="enemyCount">0</span> <span id="enemyLabel">ENEMIES</span></div><div class="hudbox">🪙 <span id="battleGold">0</span></div><button class="hudbox" onclick="pauseGame()">Ⅱ</button></div><div class="battle-controls"><div class="joy" id="joy"><div class="knob" id="knob"></div></div><button class="attack" id="attackBtn" aria-label="Attack">⚔</button></div><div class="battle-bottom"><div class="health-wrap"><div class="health-fill" id="healthFill"></div></div><b id="hpText">100/100</b></div><div class="overlay" id="pauseOverlay"><div class="panel modal"><h2>PAUSED</h2><p>Take a breather, warrior.</p><button class="btn green" onclick="resumeGame()">RESUME</button> <button class="btn secondary" onclick="quitBattle()">QUIT</button></div></div><div class="overlay" id="resultOverlay"><div class="panel modal"><h2 id="resultTitle">VICTORY!</h2><div class="reward">🏆 🪙</div><p id="resultText">You earned 50 gold.</p><button class="btn" onclick="claimReward()">CLAIM REWARD</button></div></div><div class="toast" id="toast"></div></section>
 </main></div>
 <script>
 const heroes=[{id:'blaze',name:'Blaze',emoji:'👹',rarity:'COMMON',role:'Fire Brawler',desc:'A fierce frontline fighter powered by volcanic fire.',ability:'Fire Burst',abilityDesc:'Short-range flame explosion',hp:100,damage:15,speed:1,unlocked:true},{id:'bones',name:'Bones',emoji:'💀',rarity:'COMMON',role:'Undying Knight',desc:'A heavily armoured defender who protects the frontline.',ability:'Shield Bash',abilityDesc:'Stuns nearby enemies',hp:130,damage:12,speed:.85,unlocked:true},{id:'grim',name:'Grim',emoji:'👺',rarity:'RARE',role:'Rogue Blade',desc:'A fast goblin assassin built for quick multi-hit attacks.',ability:'Shadow Slash',abilityDesc:'Rapid twin-blade strikes',hp:85,damage:18,speed:1.25,unlocked:true},{id:'crow',name:'Crow',emoji:'🧙',rarity:'EPIC',role:'Arcane Caster',desc:'A mysterious bird-mage who commands unstable dark energy.',ability:'Arcane Pulse',abilityDesc:'Magic blast that damages multiple enemies',hp:90,damage:20,speed:1.1,unlocked:true}];
@@ -156,8 +156,8 @@ const spriteImages={};
 const heroArtIds=['blaze','bones','grim','crow'];
 ['blaze','bones','grim','crow','imp','fly-imp'].forEach(id=>{
  const img=new Image();
- const isHero=heroArtIds.includes(id);
- img.src=isHero?'./assets/'+id+'.webp':'./assets/'+id+'.svg';
+ const isRaster=heroArtIds.includes(id)||id==='imp';
+ img.src=isRaster?'./assets/'+id+'.webp':'./assets/'+id+'.svg';
  spriteImages[id]=img;
 });
 function spriteHTML(id,extraClass=''){
@@ -202,9 +202,8 @@ function spawnWave(){
  for(let i=0;i<count;i++){
   const flyer=game.wave>=2&&i%3===0;
   const side=Math.floor(Math.random()*4);
-  let x=side===0?-25:side===1?985:Math.random()*960;
-  let y=side===2?-25:side===3?565:Math.random()*540;
-  if(flyer)y=115+Math.random()*155;
+  let x=Math.random()<.5?-28:988;
+  let y=flyer?185+Math.random()*95:350+Math.random()*45;
   game.enemies.push({
    x,y,r:flyer?17:18+Math.min(game.wave,5),
    hp:flyer?24+game.wave*6:28+game.wave*8,
@@ -219,14 +218,20 @@ function spawnWave(){
 }function drawEntity(x,y,emoji,r,health,max,spriteId,state='idle',time=0,facing=1,fade=1){
  const img=spriteId&&spriteImages[spriteId];
  let bob=0,tilt=0,squash=1,stretch=1;
- if(state==='idle'){bob=Math.sin(time*3.4)*2.2;tilt=Math.sin(time*2.1)*.025;}
+ if(state==='idle'){bob=Math.sin(time*3.4)*2.2;squash=1+Math.sin(time*2.2)*.012;tilt=Math.sin(time*2.1)*.025;}
  else if(state==='run'){bob=Math.abs(Math.sin(time*15))*4.5;tilt=Math.sin(time*15)*.10;squash=1+Math.sin(time*15)*.035;stretch=1-Math.sin(time*15)*.035;}
- else if(state==='attack'){bob=-1.5;tilt=-.22;squash=1.06;stretch=.96;}
+ else if(state==='attack'){bob=-1.5;tilt=-.22;squash=1.06;stretch=1.07;}
  else if(state==='hit'){bob=Math.sin(time*42)*2.2;tilt=-.13;squash=.94;stretch=1.05;}
  else if(state==='defeat'){bob=5;tilt=1.15;}
  if(spriteId==='fly-imp')bob+=Math.sin(time*8)*7;
- ctx.save();ctx.translate(x,y+bob);ctx.rotate(tilt*(facing||1));ctx.scale((facing||1)*stretch,squash);ctx.globalAlpha*=fade;
- if(img&&img.complete&&img.naturalWidth){const size=r*4.0;ctx.drawImage(img,-size/2,-size/2-3,size,size);}
+ const depth=Math.max(0,Math.min(1,(y-340)/62));
+ const size=r*4.0*(spriteId==='fly-imp'?1:0.94+depth*.10);
+ ctx.save();ctx.translate(x+(state==='attack'?(facing||1)*4:0),y+bob);
+ if(spriteId!=='fly-imp'){
+  ctx.save();ctx.globalAlpha*=.22;ctx.fillStyle='#14251f';ctx.beginPath();ctx.ellipse(0,size*.43,size*.29,Math.max(4,r*.18),0,0,Math.PI*2);ctx.fill();ctx.restore();
+ }
+ ctx.rotate(tilt*(facing||1));ctx.scale((facing||1)*stretch,squash);ctx.globalAlpha*=fade;
+ if(img&&img.complete&&img.naturalWidth){ctx.drawImage(img,-size/2,-size/2-3,size,size);}
  else{ctx.font=`${r*2}px system-ui`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(emoji,0,0);}
  if(state==='attack'){ctx.save();ctx.scale(facing||1,1);ctx.lineCap='round';if(spriteId==='crow'){ctx.strokeStyle='#d8a4ff';ctx.lineWidth=Math.max(3,r*.16);ctx.beginPath();ctx.arc(r*.75,-r*.2,r*.9,-1.6,1.6);ctx.stroke();ctx.fillStyle='#b979ff';ctx.globalAlpha*=.85;ctx.beginPath();ctx.arc(r*1.25,-r*.2,r*.28,0,Math.PI*2);ctx.fill();}else if(spriteId==='blaze'){ctx.strokeStyle='#ffb348';ctx.lineWidth=Math.max(4,r*.24);ctx.beginPath();ctx.arc(r*.6,-r*.1,r*1.15,-1.1,.8);ctx.stroke();ctx.strokeStyle='#fff2a3';ctx.lineWidth=Math.max(2,r*.1);ctx.beginPath();ctx.arc(r*.6,-r*.1,r*.8,-1,.5);ctx.stroke();}else if(spriteId==='grim'){ctx.strokeStyle='#a8f06a';ctx.lineWidth=Math.max(3,r*.13);ctx.beginPath();ctx.moveTo(r*.25,-r*1.1);ctx.lineTo(r*1.4,r*.65);ctx.moveTo(r*.8,-r*.95);ctx.lineTo(r*1.8,r*.25);ctx.stroke();}else{ctx.strokeStyle='#fff2a3';ctx.lineWidth=Math.max(3,r*.18);ctx.beginPath();ctx.arc(r*.65,-r*.15,r*1.35,-1.05,.72);ctx.stroke();ctx.strokeStyle='#fff';ctx.lineWidth=Math.max(1.5,r*.06);ctx.beginPath();ctx.arc(r*.65,-r*.15,r*1.18,-.92,.45);ctx.stroke();}ctx.restore();}
  if(state==='hit'){ctx.fillStyle='rgba(255,65,65,.22)';ctx.beginPath();ctx.ellipse(0,0,r*.95,r*1.25,0,0,Math.PI*2);ctx.fill();}
@@ -240,7 +245,7 @@ function update(dt){
  p.attackTimer=Math.max(0,p.attackTimer-dt);p.hitTimer=Math.max(0,p.hitTimer-dt);
  const moving=Math.hypot(joy.x,joy.y)>.12;
  if(joy.x<-.12)p.facing=-1;else if(joy.x>.12)p.facing=1;
- p.x=Math.max(28,Math.min(932,p.x+joy.x*speed*dt));p.y=Math.max(95,Math.min(490,p.y+joy.y*speed*dt));
+ p.x=Math.max(28,Math.min(932,p.x+joy.x*speed*dt));p.y=Math.max(340,Math.min(402,p.y+joy.y*speed*dt));
  if(p.hitTimer>0)p.state='hit';else if(p.attackTimer>0)p.state='attack';else p.state=moving?'run':'idle';
  if(game.attack&&p.cd<=0){
   let target=null,dist=155;
@@ -256,23 +261,26 @@ function update(dt){
  for(let e of game.enemies){
   e.animTime+=dt;if(e.dead){e.deathTimer-=dt;continue;}
   e.hitTimer=Math.max(0,e.hitTimer-dt);
-  let dx=p.x-e.x,dy=p.y-e.y,d=Math.hypot(dx,dy)||1;e.facing=dx>=0?1:-1;
-  if(d>42){e.x+=dx/d*e.speed*dt;e.y+=dy/d*e.speed*dt;e.state=e.hitTimer>0?'hit':'run';}
+  let dx=p.x-e.x;
+  let targetY=e.flying?Math.max(205,p.y-76):Math.max(340,Math.min(402,p.y));
+  let dy=targetY-e.y,d=Math.hypot(dx,dy)||1;e.facing=dx>=0?1:-1;
+  let attackRange=e.flying?102:44;
+  if(d>attackRange){e.x+=dx/d*e.speed*dt;e.y+=dy/d*e.speed*dt;e.state=e.hitTimer>0?'hit':'run';}
   else{e.state='attack';e.cd-=dt;if(e.cd<=0&&p.inv<=0){p.hp-=e.damage;p.inv=.45;p.hitTimer=.22;p.state='hit';e.cd=.85;game.effects.push({type:'hit',x:p.x,y:p.y,life:.18,maxLife:.18,facing:e.facing});}}
  }
  game.enemies=game.enemies.filter(e=>!e.dead||e.deathTimer>0);
  for(let a of game.particles){a.x+=a.vx*dt;a.y+=a.vy*dt;a.t-=dt;}game.particles=game.particles.filter(a=>a.t>0);
  for(let fx of game.effects)fx.life-=dt;game.effects=game.effects.filter(fx=>fx.life>0);
- document.getElementById('enemyCount').textContent=game.enemies.filter(e=>!e.dead).length;document.getElementById('battleGold').textContent=game.gold;
+ const remaining=game.enemies.filter(e=>!e.dead).length;document.getElementById('enemyCount').textContent=remaining;document.getElementById('enemyLabel').textContent=remaining===1?'ENEMY':'ENEMIES';document.getElementById('battleGold').textContent=game.gold;
  document.getElementById('hpText').textContent=Math.max(0,Math.ceil(p.hp))+'/'+p.maxHp;document.getElementById('healthFill').style.width=Math.max(0,p.hp/p.maxHp*100)+'%';
  if(p.hp<=0){p.state='defeat';finish(false);return;}
  if(game.enemies.length===0){game.wave++;if(game.wave>3){finish(true);return;}spawnWave();}
 }
 function render(){
  ctx.clearRect(0,0,W,H);if(!game)return;
- game.enemies.forEach(e=>{let fade=e.dead?Math.max(0,e.deathTimer/.48):1;drawEntity(e.x,e.y,e.emoji,e.r,e.dead?undefined:e.hp,e.max,e.sprite,e.state,e.animTime,e.facing,fade);});
- const p=game.player;if(p.inv>0&&Math.floor(p.inv*20)%2===0)ctx.globalAlpha=.48;
- drawEntity(p.x,p.y,p.emoji,p.r,undefined,undefined,p.sprite,p.state,p.animTime,p.facing,1);ctx.globalAlpha=1;
+ const p=game.player;
+ const actors=[...game.enemies.map(e=>({actor:e,isPlayer:false})),{actor:p,isPlayer:true}].sort((a,b)=>a.actor.y-b.actor.y);
+ for(const item of actors){const actor=item.actor;if(item.isPlayer&&p.inv>0&&Math.floor(p.inv*20)%2===0)ctx.globalAlpha=.48;const fade=item.isPlayer?1:(actor.dead?Math.max(0,actor.deathTimer/.48):1);drawEntity(actor.x,actor.y,actor.emoji,actor.r,item.isPlayer?undefined:(actor.dead?undefined:actor.hp),actor.max,actor.sprite,actor.state,actor.animTime,actor.facing,fade);ctx.globalAlpha=1;}
  for(let fx of game.effects){const progress=1-fx.life/fx.maxLife;ctx.save();ctx.translate(fx.x,fx.y);ctx.scale(fx.facing||1,1);ctx.globalAlpha=Math.max(0,1-progress);
   if(fx.type==='slash'||fx.type==='swing'||fx.type==='claw'){ctx.strokeStyle=fx.type==='claw'?'#a8f06a':fx.type==='slash'?'#fff0a4':'#e6f5ff';ctx.lineWidth=fx.type==='slash'?7:5;ctx.lineCap='round';ctx.beginPath();ctx.ellipse(10,-5,24+progress*18,34+progress*12,-.45,-1.15,1.05);ctx.stroke();if(fx.type==='claw'){ctx.beginPath();ctx.ellipse(24,-5,18+progress*12,29+progress*8,.2,-1.1,.9);ctx.stroke();}else{ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(10,-5,20+progress*15,29+progress*9,-.45,-1.1,.9);ctx.stroke();}}
   else if(fx.type==='fire'){ctx.fillStyle='#ff8a32';ctx.beginPath();ctx.arc(8,0,12+progress*26,0,Math.PI*2);ctx.fill();ctx.fillStyle='#ffe46c';ctx.beginPath();ctx.arc(8,-2,6+progress*14,0,Math.PI*2);ctx.fill();}
