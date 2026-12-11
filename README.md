@@ -32,11 +32,22 @@ If you choose a different repository name, replace `pocket-legends-arena-clash` 
 - `assets/bones.webp` — Bones, blue-and-gold skeleton knight
 - `assets/grim.webp` — Grim, green goblin rogue
 - `assets/crow.webp` — Crow, purple arcane bird-mage
-- `assets/imp.svg` — red imp melee enemy
+- `assets/imp.webp` — high-detail red imp melee enemy
 - `assets/fly-imp.svg` — winged flying imp for later waves
 - `assets/arena-greenfield.svg` — layered Greenfield fantasy arena background
 - `README.md` — these instructions
 - `.nojekyll` — tells GitHub Pages not to run Jekyll processing
+
+## Version 0.9 battlefield polish
+
+- Replaced the old ground-imp SVG with a detailed transparent WebP enemy sprite that matches the playable heroes' illustration finish.
+- Ground imps now spawn and pursue the player only within the grassy arena's floor lane; flying imps retain a separate aerial lane.
+- Player movement is constrained to the playable floor depth band, so the joystick no longer moves the hero into the sky or below the platform.
+- Grounded characters receive soft contact shadows and subtle depth scaling.
+- Characters are depth-sorted by their arena Y position so units nearer the viewer correctly render in front.
+- Added a short forward lunge and idle breathing to make attacks and waiting states read more clearly.
+- Fixed the wave counter grammar so one remaining enemy displays “1 ENEMY”.
+- Offline cache version 13 precaches the new imp artwork.
 
 ## Version 0.8 canonical hero artwork
 
