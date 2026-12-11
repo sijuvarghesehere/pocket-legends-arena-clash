@@ -38,6 +38,14 @@ If you choose a different repository name, replace `pocket-legends-arena-clash` 
 - `README.md` — these instructions
 - `.nojekyll` — tells GitHub Pages not to run Jekyll processing
 
+## Version 0.5 advanced hero artwork
+
+- Blaze has a more elaborate fire-imp design with flame crest, heavy gauntlets, gold armour and scarf.
+- Bones has a blue-and-gold knight design with a royal cape, plated shoulders and sword.
+- Grim has a green goblin rogue design with red headband, leather straps, twin daggers and bracers.
+- Crow has a purple arcane bird-mage design with feathered cloak, beaked mask, gold trim, potion and magic staff.
+- The existing SVG paths remain unchanged, so the current hero collection, menu, upgrade and Canvas rendering continue to load the new art using the same filenames.
+
 ## Version 0.4 animation update
 
 - Heroes and enemies use Canvas-driven idle, run, attack, hit and defeat motion states.
