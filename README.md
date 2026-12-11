@@ -38,6 +38,14 @@ If you choose a different repository name, replace `pocket-legends-arena-clash` 
 - `README.md` — these instructions
 - `.nojekyll` — tells GitHub Pages not to run Jekyll processing
 
+## Version 0.6 hero showcase
+
+- Hero Collection cards display larger artwork with rarity-specific card treatments.
+- A selected-hero detail panel displays role, description, health, attack, speed, level and signature ability.
+- The Home screen uses a second hero portrait instead of the old skull emoji.
+- In-battle character drawings are scaled up for better visibility.
+- The service worker cache version is refreshed so mobile browsers request the new UI.
+
 ## Version 0.5 advanced hero artwork
 
 - Blaze has a more elaborate fire-imp design with flame crest, heavy gauntlets, gold armour and scarf.
