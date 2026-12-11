@@ -38,6 +38,12 @@ If you choose a different repository name, replace `pocket-legends-arena-clash` 
 - `README.md` — these instructions
 - `.nojekyll` — tells GitHub Pages not to run Jekyll processing
 
+## Advanced hero artwork — high-detail assets
+
+- Four transparent WebP illustrations are used for hero cards, the selected-hero portrait, home showcase and Canvas battle rendering: `blaze-art.webp`, `bones-art.webp`, `grim-art.webp`, and `crow-art.webp`.
+- Each WebP has a same-name SVG fallback if the browser cannot load the raster asset.
+- The service worker precaches the high-detail WebP files for offline play.
+
 ## Version 0.6 hero showcase
 
 - Hero Collection cards display larger artwork with rarity-specific card treatments.
