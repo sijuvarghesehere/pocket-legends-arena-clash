@@ -243,40 +243,141 @@ function spawnWave(){
  if(health!==undefined&&health>0){const by=y-r*2.25-8;ctx.fillStyle='#18213b';ctx.fillRect(x-r,by,r*2,5);ctx.fillStyle='#ff5864';ctx.fillRect(x-r,by,r*2*Math.max(0,health/max),5);}
 }
 function loop(now){if(!game||!game.running)return;let dt=Math.min((now-last)/1000,.04);last=now;if(!game.paused)update(dt);render();raf=requestAnimationFrame(loop)}
+function applyEnemyHit(target,damage,heroId,facing){
+ if(!target||target.dead)return;
+ target.hp-=damage;target.hitTimer=.25;target.state='hit';
+ if(!target.flying){target.knockTimer=.14;target.knockX=(facing||1)*(heroId==='bones'?190:145);target.knockY=-24;}
+ const type=heroId==='blaze'?'fire':heroId==='crow'?'magic':heroId==='grim'?'claw':'slash';
+ game.effects.push({type,x:target.x,y:target.y-18,life:.34,maxLife:.34,facing:facing||1,heroId});
+ const particleColor=heroId==='blaze'?'#ff8a32':heroId==='crow'?'#c48aff':heroId==='grim'?'#a8f06a':'#79dfff';
+ for(let i=0;i<9;i++)game.particles.push({x:target.x,y:target.y-14,vx:(Math.random()-.5)*210,vy:(Math.random()-.5)*170-25,t:.38,color:particleColor});
+ game.damageNumbers.push({x:target.x,y:target.y-54,value:'-'+Math.round(damage),life:.72,maxLife:.72,color:heroId==='crow'?'#d9a8ff':heroId==='blaze'?'#ffbd5b':heroId==='grim'?'#c5ff81':'#9ceaff'});
+ if(target.hp<=0&&!target.dead){target.dead=true;target.state='defeat';target.deathTimer=.48;game.kills++;game.gold+=5;}
+}
 function update(dt){
  let p=game.player,h=hero(),speed=210*h.speed;
  p.animTime+=dt;p.cd=Math.max(0,p.cd-dt);p.inv=Math.max(0,p.inv-dt);
- p.attackTimer=Math.max(0,p.attackTimer-dt);p.hitTimer=Math.max(0,p.hitTimer-dt);
+ p.hitTimer=Math.max(0,p.hitTimer-dt);
  const moving=Math.hypot(joy.x,joy.y)>.12;
  if(joy.x<-.12)p.facing=-1;else if(joy.x>.12)p.facing=1;
- p.x=Math.max(28,Math.min(932,p.x+joy.x*speed*dt));p.y=Math.max(340,Math.min(402,p.y+joy.y*speed*dt));
- if(p.hitTimer>0)p.state='hit';else if(p.attackTimer>0)p.state='attack';else p.state=moving?'run':'idle';
- if(game.attack&&p.cd<=0){
-  let target=null,dist=155;
-  for(let e of game.enemies){if(e.dead)continue;let d=Math.hypot(e.x-p.x,e.y-p.y);if(d<dist){dist=d;target=e}}
-  p.cd=.38;p.attackTimer=.28;p.state='attack';p.facing=target?(target.x>=p.x?1:-1):p.facing;
-  if(target){
-   target.hp-=p.damage;target.hitTimer=.2;target.state='hit';
-   game.effects.push({type:p.sprite==='blaze'?'fire':p.sprite==='crow'?'magic':p.sprite==='grim'?'claw':'slash',x:target.x,y:target.y,life:.24,maxLife:.24,facing:p.facing,heroId:p.sprite});
-   for(let i=0;i<7;i++)game.particles.push({x:target.x,y:target.y,vx:(Math.random()-.5)*150,vy:(Math.random()-.5)*150,t:.32});
-   if(target.hp<=0&&!target.dead){target.dead=true;target.state='defeat';target.deathTimer=.48;game.kills++;game.gold+=5;}
-  }else{game.effects.push({type:'swing',x:p.x+p.facing*30,y:p.y-6,life:.18,maxLife:.18,facing:p.facing});}
+ p.x=Math.max(28,Math.min(932,p.x+joy.x*speed*dt));
+ p.y=Math.max(340,Math.min(402,p.y+joy.y*speed*dt));
+ if(p.attackTimer>0&&p.hitTimer<=0){
+  p.attackTimer=Math.max(0,p.attackTimer-dt);
+  const elapsed=p.attackDuration-p.attackTimer;
+  if(p.lungeTime>0&&p.lungeRemaining>0){
+   const step=Math.min(p.lungeRemaining,p.lungeRemaining*Math.min(1,dt/Math.max(.001,p.lungeTime)));
+   p.x=Math.max(28,Math.min(932,p.x+p.attackDir*step));
+   p.lungeRemaining-=step;p.lungeTime=Math.max(0,p.lungeTime-dt);
+  }
+  p.state=elapsed<.11?'windup':elapsed<.28?'attack':'recover';
+  if(!p.attackHitDone&&elapsed>=.14){
+   p.attackHitDone=true;
+   const target=p.attackTarget;
+   if(target&&!target.dead){
+    const dx=target.x-p.x,dy=target.y-p.y;
+    const dist=Math.hypot(dx,dy*.82);
+    const range=target.flying?(p.sprite==='crow'?315:225):(p.sprite==='crow'?285:158);
+    if(dist<=range&&(target.flying||Math.abs(dy)<78)){
+     if(p.sprite==='crow'){
+      game.projectiles.push({x:p.x+p.attackDir*28,y:p.y-42,target,damage:p.damage,heroId:'crow',facing:p.attackDir,speed:560,life:1,phase:0});
+     }else applyEnemyHit(target,p.damage,p.sprite,p.attackDir);
+    }else{
+     game.effects.push({type:'swing',x:p.x+p.attackDir*34,y:p.y-26,life:.18,maxLife:.18,facing:p.attackDir,heroId:p.sprite});
+    }
+   }else{
+    game.effects.push({type:'swing',x:p.x+p.attackDir*34,y:p.y-26,life:.18,maxLife:.18,facing:p.attackDir,heroId:p.sprite});
+   }
+  }
+  if(p.attackTimer<=0){p.attackTarget=null;p.state=moving?'run':'idle';p.lungeRemaining=0;p.lungeTime=0;}
+ }else if(p.hitTimer>0)p.state='hit';
+ else p.state=moving?'run':'idle';
+ if(game.attack&&p.cd<=0&&p.attackTimer<=0&&p.hitTimer<=0){
+  const reach=p.sprite==='crow'?300:205;
+  let target=null,best=Infinity;
+  for(const e of game.enemies){
+   if(e.dead)continue;
+   const dx=e.x-p.x,dy=e.y-p.y;
+   const d=Math.hypot(dx,dy*(e.flying?.82:1.15));
+   if(d<reach&&d<best){best=d;target=e;}
+  }
+  p.attackDir=target?(target.x>=p.x?1:-1):p.facing;
+  p.facing=p.attackDir;p.attackTarget=target;
+  p.attackDuration=p.sprite==='grim'?.38:.44;
+  p.attackTimer=p.attackDuration;p.attackHitDone=false;
+  p.cd=p.sprite==='grim'?.44:.54;
+  p.lungeRemaining=target&&!target.flying&&p.sprite!=='crow'?Math.min(38,Math.max(0,Math.abs(target.x-p.x)-48)):0;
+  p.lungeTime=.12;
+  game.effects.push({type:'windup',x:p.x+p.attackDir*13,y:p.y-30,life:.13,maxLife:.13,facing:p.attackDir,heroId:p.sprite});
  }
- for(let e of game.enemies){
-  e.animTime+=dt;if(e.dead){e.deathTimer-=dt;continue;}
+ for(const e of game.enemies){
+  e.animTime+=dt;
+  if(e.dead){e.deathTimer-=dt;continue;}
+  if(e.spawnDelay>0){e.spawnDelay=Math.max(0,e.spawnDelay-dt);continue;}
   e.hitTimer=Math.max(0,e.hitTimer-dt);
-  let dx=p.x-e.x;
-  let targetY=e.flying?Math.max(205,p.y-76):Math.max(340,Math.min(402,p.y));
-  let dy=targetY-e.y,d=Math.hypot(dx,dy)||1;e.facing=dx>=0?1:-1;
-  let attackRange=e.flying?102:44;
-  if(d>attackRange){e.x+=dx/d*e.speed*dt;e.y+=dy/d*e.speed*dt;e.state=e.hitTimer>0?'hit':'run';}
-  else{e.state='attack';e.cd-=dt;if(e.cd<=0&&p.inv<=0){p.hp-=e.damage;p.inv=.45;p.hitTimer=.22;p.state='hit';e.cd=.85;game.effects.push({type:'hit',x:p.x,y:p.y,life:.18,maxLife:.18,facing:e.facing});}}
+  if(e.knockTimer>0){
+   e.x+=e.knockX*dt;e.y+=e.knockY*dt;e.knockTimer=Math.max(0,e.knockTimer-dt);
+   e.knockX*=.70;e.knockY*=.65;
+  }
+  if(e.flying){
+   e.diveCooldown=Math.max(0,e.diveCooldown-dt);
+   e.recoverTimer=Math.max(0,e.recoverTimer-dt);
+   if(e.diveTimer>0){
+    e.state=e.hitTimer>0?'hit':'dive';
+    const dx=p.x-e.x,dy=(p.y-24)-e.y,d=Math.hypot(dx,dy)||1;
+    e.x+=dx/d*e.speed*2.25*dt;e.y+=dy/d*e.speed*2.25*dt;
+    e.diveTimer=Math.max(0,e.diveTimer-dt);
+    if(!e.diveHit&&d<54&&p.inv<=0){
+     p.hp-=e.damage;p.inv=.48;p.hitTimer=.22;p.state='hit';e.diveHit=true;e.recoverTimer=.82;e.diveTimer=0;
+     game.effects.push({type:'hit',x:p.x,y:p.y-18,life:.22,maxLife:.22,facing:e.facing,heroId:'fly-imp'});
+    }
+    if(e.diveTimer<=0&&e.recoverTimer<=0)e.recoverTimer=.55;
+   }else{
+    const orbitX=p.x+Math.sin(e.animTime*1.35+e.flyPhase)*92;
+    const hoverY=Math.max(188,Math.min(255,p.y-132+Math.sin(e.animTime*2.1+e.flyPhase)*14));
+    const dx=orbitX-e.x,dy=hoverY-e.y,d=Math.hypot(dx,dy)||1;
+    const flightSpeed=e.speed*(e.recoverTimer>0?1.45:1.2);
+    e.x+=dx/d*flightSpeed*dt;e.y+=dy/d*flightSpeed*dt;
+    e.facing=(p.x>=e.x)?1:-1;
+    e.state=e.hitTimer>0?'hit':'fly';
+    if(e.diveCooldown<=0&&e.recoverTimer<=0){e.diveTimer=.43;e.diveHit=false;}
+   }
+   continue;
+  }
+  const dx=p.x-e.x,dy=Math.max(340,Math.min(402,p.y+7))-e.y,d=Math.hypot(dx,dy)||1;
+  e.facing=dx>=0?1:-1;
+  if(d>43){
+   e.x+=dx/d*e.speed*dt;e.y+=dy/d*e.speed*dt;
+   e.y=Math.max(348,Math.min(402,e.y));
+   e.state=e.hitTimer>0?'hit':'run';
+  }else{
+   e.state=e.hitTimer>0?'hit':'attack';e.cd-=dt;
+   if(e.cd<=0&&p.inv<=0){
+    p.hp-=e.damage;p.inv=.45;p.hitTimer=.22;p.state='hit';e.cd=.85;
+    game.effects.push({type:'hit',x:p.x,y:p.y-20,life:.18,maxLife:.18,facing:e.facing,heroId:'imp'});
+   }
+  }
  }
  game.enemies=game.enemies.filter(e=>!e.dead||e.deathTimer>0);
- for(let a of game.particles){a.x+=a.vx*dt;a.y+=a.vy*dt;a.t-=dt;}game.particles=game.particles.filter(a=>a.t>0);
- for(let fx of game.effects)fx.life-=dt;game.effects=game.effects.filter(fx=>fx.life>0);
- const remaining=game.enemies.filter(e=>!e.dead).length;document.getElementById('enemyCount').textContent=remaining;document.getElementById('enemyLabel').textContent=remaining===1?'ENEMY':'ENEMIES';document.getElementById('battleGold').textContent=game.gold;
- document.getElementById('hpText').textContent=Math.max(0,Math.ceil(p.hp))+'/'+p.maxHp;document.getElementById('healthFill').style.width=Math.max(0,p.hp/p.maxHp*100)+'%';
+ for(let i=game.projectiles.length-1;i>=0;i--){
+  const q=game.projectiles[i];
+  if(!q.target||q.target.dead){game.projectiles.splice(i,1);continue;}
+  const tx=q.target.x,ty=q.target.y-18,dx=tx-q.x,dy=ty-q.y,d=Math.hypot(dx,dy)||1;
+  if(d<19){applyEnemyHit(q.target,q.damage,q.heroId,q.facing);game.projectiles.splice(i,1);continue;}
+  const step=Math.min(d,q.speed*dt);q.x+=dx/d*step;q.y+=dy/d*step;q.phase+=dt;
+  q.life-=dt;if(q.life<=0)game.projectiles.splice(i,1);
+ }
+ for(const a of game.particles){a.x+=a.vx*dt;a.y+=a.vy*dt;a.t-=dt;a.vx*=.97;a.vy+=90*dt;}
+ game.particles=game.particles.filter(a=>a.t>0);
+ for(const fx of game.effects)fx.life-=dt;game.effects=game.effects.filter(fx=>fx.life>0);
+ for(const n of game.damageNumbers){n.y-=38*dt;n.life-=dt;}
+ game.damageNumbers=game.damageNumbers.filter(n=>n.life>0);
+ const remaining=game.enemies.filter(e=>!e.dead).length;
+ document.getElementById('enemyCount').textContent=remaining;
+ document.getElementById('enemyLabel').textContent=remaining===1?'ENEMY':'ENEMIES';
+ document.getElementById('battleGold').textContent=game.gold;
+ document.getElementById('hpText').textContent=Math.max(0,Math.ceil(p.hp))+'/'+p.maxHp;
+ document.getElementById('healthFill').style.width=Math.max(0,p.hp/p.maxHp*100)+'%';
  if(p.hp<=0){p.state='defeat';finish(false);return;}
  if(game.enemies.length===0){game.wave++;if(game.wave>3){finish(true);return;}spawnWave();}
 }
