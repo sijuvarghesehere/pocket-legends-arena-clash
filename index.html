@@ -385,13 +385,60 @@ function render(){
  ctx.clearRect(0,0,W,H);if(!game)return;
  const p=game.player;
  const actors=[...game.enemies.map(e=>({actor:e,isPlayer:false})),{actor:p,isPlayer:true}].sort((a,b)=>a.actor.y-b.actor.y);
- for(const item of actors){const actor=item.actor;if(item.isPlayer&&p.inv>0&&Math.floor(p.inv*20)%2===0)ctx.globalAlpha=.48;const fade=item.isPlayer?1:(actor.dead?Math.max(0,actor.deathTimer/.48):1);drawEntity(actor.x,actor.y,actor.emoji,actor.r,item.isPlayer?undefined:(actor.dead?undefined:actor.hp),actor.max,actor.sprite,actor.state,actor.animTime,actor.facing,fade);ctx.globalAlpha=1;}
- for(let fx of game.effects){const progress=1-fx.life/fx.maxLife;ctx.save();ctx.translate(fx.x,fx.y);ctx.scale(fx.facing||1,1);ctx.globalAlpha=Math.max(0,1-progress);
-  if(fx.type==='slash'||fx.type==='swing'||fx.type==='claw'){ctx.strokeStyle=fx.type==='claw'?'#a8f06a':fx.type==='slash'?'#fff0a4':'#e6f5ff';ctx.lineWidth=fx.type==='slash'?7:5;ctx.lineCap='round';ctx.beginPath();ctx.ellipse(10,-5,24+progress*18,34+progress*12,-.45,-1.15,1.05);ctx.stroke();if(fx.type==='claw'){ctx.beginPath();ctx.ellipse(24,-5,18+progress*12,29+progress*8,.2,-1.1,.9);ctx.stroke();}else{ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(10,-5,20+progress*15,29+progress*9,-.45,-1.1,.9);ctx.stroke();}}
-  else if(fx.type==='fire'){ctx.fillStyle='#ff8a32';ctx.beginPath();ctx.arc(8,0,12+progress*26,0,Math.PI*2);ctx.fill();ctx.fillStyle='#ffe46c';ctx.beginPath();ctx.arc(8,-2,6+progress*14,0,Math.PI*2);ctx.fill();}
-  else{ctx.fillStyle=fx.type==='magic'?'#ba83ff':'#ffbd72';ctx.beginPath();ctx.arc(0,0,8+progress*16,0,Math.PI*2);ctx.fill();}ctx.restore();
+ for(const item of actors){
+  const actor=item.actor;
+  if(item.isPlayer&&p.inv>0&&Math.floor(p.inv*20)%2===0)ctx.globalAlpha=.48;
+  const fade=item.isPlayer?1:(actor.dead?Math.max(0,actor.deathTimer/.48):1);
+  drawEntity(actor.x,actor.y,actor.emoji,actor.r,item.isPlayer?undefined:(actor.dead?undefined:actor.hp),actor.max,actor.sprite,actor.state,actor.animTime,actor.facing,fade);
+  ctx.globalAlpha=1;
  }
- for(let a of game.particles){ctx.fillStyle='#ffe16a';ctx.globalAlpha=Math.max(0,a.t/.32);ctx.beginPath();ctx.arc(a.x,a.y,3+Math.max(0,a.t)*4,0,Math.PI*2);ctx.fill();}ctx.globalAlpha=1;
+ for(const q of game.projectiles){
+  ctx.save();ctx.translate(q.x,q.y);ctx.globalAlpha=.95;
+  ctx.shadowColor='#c48aff';ctx.shadowBlur=18;
+  ctx.fillStyle='#d9a9ff';ctx.beginPath();ctx.arc(0,0,8+Math.sin(q.phase*18)*1.5,0,Math.PI*2);ctx.fill();
+  ctx.shadowBlur=0;ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,12,0,Math.PI*2);ctx.stroke();ctx.restore();
+ }
+ for(const fx of game.effects){
+  const progress=1-fx.life/fx.maxLife,fade=Math.max(0,1-progress);
+  ctx.save();ctx.translate(fx.x,fx.y);ctx.scale(fx.facing||1,1);ctx.globalAlpha=fade;
+  const color=fx.heroId==='blaze'?'#ff9a35':fx.heroId==='grim'?'#a8f06a':fx.heroId==='crow'?'#cc91ff':'#7bdfff';
+  if(fx.type==='windup'){
+   ctx.strokeStyle=color;ctx.lineWidth=3;ctx.beginPath();ctx.arc(-4,0,13+progress*18,-1.15,.7);ctx.stroke();
+   ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(10,-8,3,0,Math.PI*2);ctx.fill();
+  }else if(fx.type==='slash'||fx.type==='swing'){
+   ctx.lineCap='round';ctx.lineJoin='round';ctx.shadowColor=color;ctx.shadowBlur=14;
+   ctx.strokeStyle=color;ctx.lineWidth=(fx.type==='swing'?7:13)*(1-progress*.55);
+   ctx.beginPath();ctx.moveTo(-31,24);ctx.quadraticCurveTo(-5,-42,30,-48);ctx.quadraticCurveTo(48,-47,63,-20);ctx.stroke();
+   ctx.shadowBlur=0;ctx.strokeStyle='#f5fdff';ctx.lineWidth=3.5*(1-progress*.5);
+   ctx.beginPath();ctx.moveTo(-25,17);ctx.quadraticCurveTo(0,-34,31,-39);ctx.quadraticCurveTo(46,-38,56,-18);ctx.stroke();
+  }else if(fx.type==='claw'){
+   ctx.strokeStyle='#a8f06a';ctx.lineCap='round';ctx.lineWidth=7*(1-progress*.45);
+   for(let k=0;k<3;k++){ctx.beginPath();ctx.moveTo(-24+k*13,24);ctx.lineTo(18+k*13,-34);ctx.stroke();}
+   ctx.strokeStyle='#f1ffd6';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(-16,18);ctx.lineTo(27,-30);ctx.stroke();
+  }else if(fx.type==='fire'){
+   for(let k=0;k<7;k++){
+    const ang=(Math.PI*2*k/7)+progress*.7,rad=12+progress*28;
+    ctx.fillStyle=k%2?'#ff6939':'#ffd45e';ctx.beginPath();ctx.arc(Math.cos(ang)*rad,Math.sin(ang)*rad,6*(1-progress*.35),0,Math.PI*2);ctx.fill();
+   }
+   ctx.strokeStyle='#ffe9a2';ctx.lineWidth=4;ctx.beginPath();ctx.arc(0,0,12+progress*24,0,Math.PI*2);ctx.stroke();
+  }else if(fx.type==='magic'){
+   ctx.strokeStyle='#d4a1ff';ctx.lineWidth=6*(1-progress*.4);ctx.beginPath();ctx.arc(0,0,13+progress*31,-.95,2.35);ctx.stroke();
+   ctx.strokeStyle='#fff';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(0,0,20+progress*23,-1.1,2.1);ctx.stroke();
+   ctx.fillStyle='#f1d9ff';ctx.shadowColor='#bd75ff';ctx.shadowBlur=18;ctx.beginPath();ctx.arc(18,-13,7*(1-progress*.35),0,Math.PI*2);ctx.fill();
+  }else if(fx.type==='hit'){
+   ctx.strokeStyle='#ffd078';ctx.lineWidth=6*(1-progress);ctx.beginPath();ctx.arc(0,0,9+progress*30,0,Math.PI*2);ctx.stroke();
+   ctx.fillStyle='#fff4cc';ctx.beginPath();ctx.arc(0,0,4+progress*5,0,Math.PI*2);ctx.fill();
+  }
+  ctx.restore();
+ }
+ for(const a of game.particles){
+  ctx.fillStyle=a.color||'#ffe16a';ctx.globalAlpha=Math.max(0,a.t/.38);ctx.beginPath();ctx.arc(a.x,a.y,2.5+Math.max(0,a.t)*3.2,0,Math.PI*2);ctx.fill();
+ }
+ ctx.globalAlpha=1;
+ for(const n of game.damageNumbers){
+  const alpha=Math.max(0,n.life/n.maxLife);
+  ctx.save();ctx.globalAlpha=alpha;ctx.font='900 22px system-ui';ctx.textAlign='center';ctx.lineWidth=4;ctx.strokeStyle='#241b2d';ctx.strokeText(n.value,n.x,n.y);ctx.fillStyle=n.color;ctx.fillText(n.value,n.x,n.y);ctx.restore();
+ }
 }
 function finish(win){if(game.over)return;game.over=true;game.running=false;let reward=game.gold+(win?50:15);game.gold=reward;document.getElementById('resultTitle').textContent=win?'VICTORY!':'DEFEAT';document.getElementById('resultText').textContent=(win?'You cleared all 3 waves! ':'Good effort! ')+`You earned ${reward} gold.`;document.getElementById('resultOverlay').classList.add('show')}
 function claimReward(){let win=document.getElementById('resultTitle').textContent==='VICTORY!';save.gold+=game.gold;if(win)save.wins++;persist();game=null;show('home')}
