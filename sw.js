@@ -1,4 +1,4 @@
-const CACHE = 'pocket-legends-arena-clash-v07';
+const CACHE = 'pocket-legends-arena-clash-v08';
 const FILES = [
  './','./index.html','./manifest.json','./icon.svg',
  './assets/blaze.svg','./assets/bones.svg','./assets/grim.svg','./assets/crow.svg',
