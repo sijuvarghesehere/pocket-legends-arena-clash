@@ -28,28 +28,24 @@ If you choose a different repository name, replace `pocket-legends-arena-clash` 
 - `manifest.json` — installable web app metadata (landscape orientation)
 - `sw.js` — versioned offline cache, including character artwork
 - `icon.svg` — app icon
-- `assets/blaze.svg` — Blaze, red fire imp brawler
-- `assets/bones.svg` — Bones, blue-armored skeleton swordsman
-- `assets/grim.svg` — Grim, green goblin rogue
-- `assets/crow.svg` — Crow, purple hooded bird-mage
+- `assets/blaze.webp` — Blaze, red fire brawler
+- `assets/bones.webp` — Bones, blue-and-gold skeleton knight
+- `assets/grim.webp` — Grim, green goblin rogue
+- `assets/crow.webp` — Crow, purple arcane bird-mage
 - `assets/imp.svg` — red imp melee enemy
 - `assets/fly-imp.svg` — winged flying imp for later waves
 - `assets/arena-greenfield.svg` — layered Greenfield fantasy arena background
 - `README.md` — these instructions
 - `.nojekyll` — tells GitHub Pages not to run Jekyll processing
 
-## Version 0.7 high-detail hero artwork
+## Version 0.8 canonical hero artwork
 
-- Four 192 × 192 transparent WebP hero illustrations are now used in the live game: Blaze, Bones, Grim and Crow.
-- Hero images are loaded by the menu, collection cards, selected-hero showcase and Canvas battle renderer.
-- SVG fallbacks remain available for browsers that cannot load the WebP files.
-- Offline cache version 11 includes all four artwork files.
-
-## Advanced hero artwork — high-detail assets
-
-- Four transparent WebP illustrations are used for hero cards, the selected-hero portrait, home showcase and Canvas battle rendering: `blaze-art.webp`, `bones-art.webp`, `grim-art.webp`, and `crow-art.webp`.
-- Each WebP has a same-name SVG fallback if the browser cannot load the raster asset.
-- The service worker precaches the high-detail WebP files for offline play.
+- Each playable hero now has exactly one production artwork file: `blaze.webp`, `bones.webp`, `grim.webp`, and `crow.webp`.
+- The same canonical WebP is used by the home screen, hero collection, selected-hero showcase, upgrade screen, and Canvas battle renderer.
+- Removed the duplicate `*-art.webp` files and the older hero-specific SVGs. Enemy and arena SVGs remain separate because they are not playable-hero artwork.
+- Replaced the malformed Bones raster with a clean transparent blue-and-gold skeleton-knight illustration.
+- Removed fallback switching between competing hero files; the service worker now precaches only the four canonical hero assets.
+- Offline cache version 12 forces mobile browsers to request the consolidated files.
 
 ## Version 0.6 hero showcase
 
