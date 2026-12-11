@@ -47,7 +47,7 @@ If you choose a different repository name, replace `pocket-legends-arena-clash` 
 - Characters are depth-sorted by their arena Y position so units nearer the viewer correctly render in front.
 - Added a short forward lunge and idle breathing to make attacks and waiting states read more clearly.
 - Fixed the wave counter grammar so one remaining enemy displays “1 ENEMY”.
-- Offline cache version 13 precaches the new imp artwork.
+- Offline cache version 14 precaches the new imp artwork.
 
 ## Version 0.8 canonical hero artwork
 
